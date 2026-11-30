@@ -1,0 +1,55 @@
+[skip] ZJS already extracted
+[get ] ZDN: 530/530 MB in 702 s
+ZDN (ZuCo1): 300 sentences, 298 with EEG -> ZDN.pkl
+[get ] ZDM: 659/659 MB in 835 s
+ZDM (ZuCo1): 300 sentences, 292 with EEG -> ZDM.pkl
+[get ] YAK: 1236/1236 MB in 980 s
+YAK (ZuCo2): 349 sentences, 298 with EEG -> YAK.pkl
+[get ] ZAB: 666/666 MB in 781 s
+ZAB (ZuCo1): 300 sentences, 295 with EEG -> ZAB.pkl
+[get ] ZMG: 677/677 MB in 842 s
+ZMG (ZuCo1): 300 sentences, 287 with EEG -> ZMG.pkl
+[get ] ZPH: 800/800 MB in 934 s
+ZPH (ZuCo1): 300 sentences, 247 with EEG -> ZPH.pkl
+[get ] ZKH: 815/815 MB in 1176 s
+ZKH (ZuCo1): 300 sentences, 294 with EEG -> ZKH.pkl
+[get ] ZGW: 923/923 MB in 1349 s
+ZGW (ZuCo1): 300 sentences, 281 with EEG -> ZGW.pkl
+[get ] ZKB: 1002/1002 MB in 1375 s
+ZKB (ZuCo1): 300 sentences, 297 with EEG -> ZKB.pkl
+[get ] ZJM: 1092/1092 MB in 1383 s
+ZJM (ZuCo1): 300 sentences, 258 with EEG -> ZJM.pkl
+[get ] ZJN: 1383/1383 MB in 1825 s
+ZJN (ZuCo1): 300 sentences, 294 with EEG -> ZJN.pkl
+[get ] ZKW: 1422/1422 MB in 2453 s
+ZKW (ZuCo1): 300 sentences, 296 with EEG -> ZKW.pkl
+[get ] YHS: 1291/1291 MB in 1905 s
+YHS (ZuCo2): 349 sentences, 349 with EEG -> YHS.pkl
+[get ] YAC: 1340/1340 MB in 2337 s
+YAC (ZuCo2): 349 sentences, 247 with EEG -> YAC.pkl
+[skip] YAK already extracted
+[skip] ZJS already extracted
+[skip] ZDN already extracted
+[skip] ZDM already extracted
+[skip] ZAB already extracted
+[skip] ZMG already extracted
+[skip] ZPH already extracted
+[skip] ZGW already extracted
+[skip] ZKH already extracted
+[skip] ZKB already extracted
+[skip] ZJM already extracted
+[skip] ZJN already extracted
+[skip] YHS already extracted
+[skip] YAC already extracted
+[skip] ZKW already extracted
+[get ] YDR: 1541/1541 MB in 647 s
+YDR (ZuCo2): 349 sentences, 346 with EEG -> YDR.pkl
+[get ] YFS: 1404/1404 MB in 1054 s
+YFS (ZuCo2): 349 sentences, 336 with EEG -> YFS.pkl
+[get ] YRH: 1545/1545 MB in 1185 s
+YRH (ZuCo2): 349 sentences, 297 with EEG -> YRH.pkl
+[get ] YDG: 1749/1749 MB in 1297 s
+YDG (ZuCo2): 349 sentences, 349 with EEG -> YDG.pkl
+[get ] YSD: 1836/1836 MB in 1081 s
+YSD (ZuCo2): 349 sentences, 348 with EEG -> YSD.pkl
+done: 20/20 subjects extracted, 58.2 GB free

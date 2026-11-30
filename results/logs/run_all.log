@@ -1,0 +1,614 @@
+
+=== src\preprocess.py
+YAC: 247 sentences kept
+YAK: 249 sentences kept
+YDG: 349 sentences kept
+YDR: 346 sentences kept
+YFS: 336 sentences kept
+YHS: 349 sentences kept
+YRH: 297 sentences kept
+YSD: 348 sentences kept
+ZAB: 295 sentences kept
+ZDM: 289 sentences kept
+ZDN: 297 sentences kept
+ZGW: 281 sentences kept
+ZJM: 256 sentences kept
+ZJN: 294 sentences kept
+ZJS: 216 sentences kept
+ZKB: 297 sentences kept
+ZKH: 294 sentences kept
+ZKW: 296 sentences kept
+ZMG: 285 sentences kept
+ZPH: 247 sentences kept
+src\preprocess.py:99: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  meta["quality"] = 1 - ranks.mean(1)
+saved 5868 sentences from 20 subjects, 594 unique sentences
+=== done in 3.9 min
+
+=== src\text_embed.py
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 2511.98it/s]
+text embeddings: (594, 384)
+=== done in 1.2 min
+
+=== src\features.py --methods duration --conditions clean
+  duration/clean: 512/5868 (0 s)
+  duration/clean: 1024/5868 (1 s)
+  duration/clean: 1536/5868 (1 s)
+  duration/clean: 2048/5868 (1 s)
+  duration/clean: 2560/5868 (1 s)
+  duration/clean: 3072/5868 (2 s)
+  duration/clean: 3584/5868 (2 s)
+  duration/clean: 4096/5868 (2 s)
+  duration/clean: 4608/5868 (2 s)
+  duration/clean: 5120/5868 (3 s)
+  duration/clean: 5632/5868 (3 s)
+  duration/clean: 5868/5868 (3 s)
+saved duration__clean.npz  shape=(5868, 3)  3 s
+=== done in 0.2 min
+
+=== src\features.py --methods bandpower cbramod cbramod_ssl --conditions clean noise
+  bandpower/clean: 512/5868 (3 s)
+  bandpower/clean: 1024/5868 (5 s)
+  bandpower/clean: 1536/5868 (7 s)
+  bandpower/clean: 2048/5868 (9 s)
+  bandpower/clean: 2560/5868 (11 s)
+  bandpower/clean: 3072/5868 (14 s)
+  bandpower/clean: 3584/5868 (16 s)
+  bandpower/clean: 4096/5868 (19 s)
+  bandpower/clean: 4608/5868 (21 s)
+  bandpower/clean: 5120/5868 (24 s)
+  bandpower/clean: 5632/5868 (27 s)
+  bandpower/clean: 5868/5868 (28 s)
+saved bandpower__clean.npz  shape=(5868, 525)  28 s
+Traceback (most recent call last):
+  File "src\features.py", line 146, in <module>
+    main()
+  File "src\features.py", line 125, in main
+    x = noise_like(x, seed=c0)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "src\features.py", line 98, in noise_like
+    z[np.arange(x.shape[2])[None, None, :] >= nv[:, None, None]] = 0.0
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 1; size of axis is 105 but size of corresponding boolean axis is 1
+Traceback (most recent call last):
+  File "src\run_all.py", line 52, in <module>
+    main()
+  File "src\run_all.py", line 40, in main
+    run(f, "--methods", "bandpower", "cbramod", "cbramod_ssl", "--conditions", "clean", "noise")
+  File "src\run_all.py", line 22, in run
+    subprocess.run([PY, *map(str, args)], check=True, cwd=ROOT)
+  File "<local-path>", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'C:\\Users\\HP\\Desktop\\Ejust\\Projects\\EEG Representation Learning for Brain Signal Decoding\\src\\features.py', '--methods', 'bandpower', 'cbramod', 'cbramod_ssl', '--conditions', 'clean', 'noise']' returned non-zero exit status 1.
+
+=== src\features.py --methods duration --conditions clean
+[skip] duration__clean.npz
+=== done in 0.2 min
+
+=== src\features.py --methods bandpower cbramod cbramod_ssl --conditions clean noise
+[skip] bandpower__clean.npz
+  bandpower/noise: 512/5868 (4 s)
+  bandpower/noise: 1024/5868 (7 s)
+  bandpower/noise: 1536/5868 (10 s)
+  bandpower/noise: 2048/5868 (14 s)
+  bandpower/noise: 2560/5868 (17 s)
+  bandpower/noise: 3072/5868 (21 s)
+  bandpower/noise: 3584/5868 (24 s)
+  bandpower/noise: 4096/5868 (28 s)
+  bandpower/noise: 4608/5868 (31 s)
+  bandpower/noise: 5120/5868 (35 s)
+  bandpower/noise: 5632/5868 (38 s)
+  bandpower/noise: 5868/5868 (40 s)
+saved bandpower__noise.npz  shape=(5868, 525)  40 s
+  cbramod/clean: 512/5868 (32 s)
+  cbramod/clean: 1024/5868 (73 s)
+  cbramod/clean: 1536/5868 (109 s)
+  cbramod/clean: 2048/5868 (136 s)
+  cbramod/clean: 2560/5868 (163 s)
+  cbramod/clean: 3072/5868 (198 s)
+  cbramod/clean: 3584/5868 (226 s)
+  cbramod/clean: 4096/5868 (254 s)
+  cbramod/clean: 4608/5868 (280 s)
+  cbramod/clean: 5120/5868 (306 s)
+  cbramod/clean: 5632/5868 (333 s)
+  cbramod/clean: 5868/5868 (346 s)
+saved cbramod__clean.npz  shape=(5868, 1000)  346 s
+  cbramod/noise: 512/5868 (30 s)
+  cbramod/noise: 1024/5868 (64 s)
+  cbramod/noise: 1536/5868 (96 s)
+  cbramod/noise: 2048/5868 (130 s)
+  cbramod/noise: 2560/5868 (164 s)
+  cbramod/noise: 3072/5868 (197 s)
+  cbramod/noise: 3584/5868 (232 s)
+  cbramod/noise: 4096/5868 (266 s)
+  cbramod/noise: 4608/5868 (298 s)
+  cbramod/noise: 5120/5868 (330 s)
+  cbramod/noise: 5632/5868 (362 s)
+  cbramod/noise: 5868/5868 (376 s)
+saved cbramod__noise.npz  shape=(5868, 1000)  377 s
+  cbramod_ssl/clean: 512/5868 (31 s)
+  cbramod_ssl/clean: 1024/5868 (63 s)
+  cbramod_ssl/clean: 1536/5868 (94 s)
+  cbramod_ssl/clean: 2048/5868 (126 s)
+  cbramod_ssl/clean: 2560/5868 (158 s)
+  cbramod_ssl/clean: 3072/5868 (189 s)
+  cbramod_ssl/clean: 3584/5868 (221 s)
+  cbramod_ssl/clean: 4096/5868 (252 s)
+  cbramod_ssl/clean: 4608/5868 (284 s)
+  cbramod_ssl/clean: 5120/5868 (315 s)
+  cbramod_ssl/clean: 5632/5868 (346 s)
+  cbramod_ssl/clean: 5868/5868 (361 s)
+saved cbramod_ssl__clean.npz  shape=(5868, 1000)  361 s
+  cbramod_ssl/noise: 512/5868 (32 s)
+  cbramod_ssl/noise: 1024/5868 (65 s)
+  cbramod_ssl/noise: 1536/5868 (96 s)
+  cbramod_ssl/noise: 2048/5868 (128 s)
+  cbramod_ssl/noise: 2560/5868 (162 s)
+  cbramod_ssl/noise: 3072/5868 (203 s)
+  cbramod_ssl/noise: 3584/5868 (235 s)
+  cbramod_ssl/noise: 4096/5868 (267 s)
+  cbramod_ssl/noise: 4608/5868 (299 s)
+  cbramod_ssl/noise: 5120/5868 (332 s)
+  cbramod_ssl/noise: 5632/5868 (364 s)
+  cbramod_ssl/noise: 5868/5868 (377 s)
+saved cbramod_ssl__noise.npz  shape=(5868, 1000)  377 s
+=== done in 25.2 min
+
+=== src\features.py --methods cbramod_dn quality --conditions clean
+  cbramod_dn/clean: 512/5868 (32 s)
+  cbramod_dn/clean: 1024/5868 (63 s)
+  cbramod_dn/clean: 1536/5868 (95 s)
+  cbramod_dn/clean: 2048/5868 (127 s)
+  cbramod_dn/clean: 2560/5868 (158 s)
+  cbramod_dn/clean: 3072/5868 (189 s)
+  cbramod_dn/clean: 3584/5868 (220 s)
+  cbramod_dn/clean: 4096/5868 (252 s)
+  cbramod_dn/clean: 4608/5868 (285 s)
+  cbramod_dn/clean: 5120/5868 (317 s)
+  cbramod_dn/clean: 5632/5868 (349 s)
+  cbramod_dn/clean: 5868/5868 (363 s)
+saved cbramod_dn__clean.npz  shape=(5868, 1000)  363 s
+  quality/clean: 512/5868 (3 s)
+  quality/clean: 1024/5868 (5 s)
+  quality/clean: 1536/5868 (8 s)
+  quality/clean: 2048/5868 (10 s)
+  quality/clean: 2560/5868 (13 s)
+  quality/clean: 3072/5868 (15 s)
+  quality/clean: 3584/5868 (18 s)
+  quality/clean: 4096/5868 (21 s)
+  quality/clean: 4608/5868 (24 s)
+  quality/clean: 5120/5868 (27 s)
+  quality/clean: 5632/5868 (30 s)
+  quality/clean: 5868/5868 (31 s)
+saved quality__clean.npz  shape=(5868, 5)  31 s
+=== done in 6.7 min
+
+=== src\features.py --methods bandpower cbramod cbramod_ssl cbramod_dn quality --conditions white_snr5 white_snr0 white_snr-5 chan_drop25 chan_drop50 muscle_snr0 line_50hz --rows test
+  bandpower/white_snr5: 512/1585 (4 s)
+  bandpower/white_snr5: 1024/1585 (8 s)
+  bandpower/white_snr5: 1536/1585 (13 s)
+  bandpower/white_snr5: 1585/1585 (13 s)
+saved bandpower__white_snr5.npz  shape=(1585, 525)  13 s
+  bandpower/white_snr0: 512/1585 (4 s)
+  bandpower/white_snr0: 1024/1585 (8 s)
+  bandpower/white_snr0: 1536/1585 (13 s)
+  bandpower/white_snr0: 1585/1585 (13 s)
+saved bandpower__white_snr0.npz  shape=(1585, 525)  13 s
+  bandpower/white_snr-5: 512/1585 (4 s)
+  bandpower/white_snr-5: 1024/1585 (8 s)
+  bandpower/white_snr-5: 1536/1585 (12 s)
+  bandpower/white_snr-5: 1585/1585 (13 s)
+saved bandpower__white_snr-5.npz  shape=(1585, 525)  13 s
+  bandpower/chan_drop25: 512/1585 (3 s)
+  bandpower/chan_drop25: 1024/1585 (5 s)
+  bandpower/chan_drop25: 1536/1585 (9 s)
+  bandpower/chan_drop25: 1585/1585 (9 s)
+saved bandpower__chan_drop25.npz  shape=(1585, 525)  9 s
+  bandpower/chan_drop50: 512/1585 (3 s)
+  bandpower/chan_drop50: 1024/1585 (5 s)
+  bandpower/chan_drop50: 1536/1585 (9 s)
+  bandpower/chan_drop50: 1585/1585 (9 s)
+saved bandpower__chan_drop50.npz  shape=(1585, 525)  9 s
+  bandpower/muscle_snr0: 512/1585 (7 s)
+  bandpower/muscle_snr0: 1024/1585 (13 s)
+  bandpower/muscle_snr0: 1536/1585 (20 s)
+  bandpower/muscle_snr0: 1585/1585 (20 s)
+saved bandpower__muscle_snr0.npz  shape=(1585, 525)  20 s
+  bandpower/line_50hz: 512/1585 (4 s)
+  bandpower/line_50hz: 1024/1585 (8 s)
+  bandpower/line_50hz: 1536/1585 (12 s)
+  bandpower/line_50hz: 1585/1585 (12 s)
+saved bandpower__line_50hz.npz  shape=(1585, 525)  12 s
+  cbramod/white_snr5: 512/1585 (33 s)
+  cbramod/white_snr5: 1024/1585 (69 s)
+  cbramod/white_snr5: 1536/1585 (105 s)
+  cbramod/white_snr5: 1585/1585 (109 s)
+saved cbramod__white_snr5.npz  shape=(1585, 1000)  109 s
+  cbramod/white_snr0: 512/1585 (33 s)
+  cbramod/white_snr0: 1024/1585 (66 s)
+  cbramod/white_snr0: 1536/1585 (102 s)
+  cbramod/white_snr0: 1585/1585 (105 s)
+saved cbramod__white_snr0.npz  shape=(1585, 1000)  105 s
+  cbramod/white_snr-5: 512/1585 (40 s)
+  cbramod/white_snr-5: 1024/1585 (75 s)
+  cbramod/white_snr-5: 1536/1585 (108 s)
+  cbramod/white_snr-5: 1585/1585 (112 s)
+saved cbramod__white_snr-5.npz  shape=(1585, 1000)  112 s
+  cbramod/chan_drop25: 512/1585 (32 s)
+  cbramod/chan_drop25: 1024/1585 (65 s)
+  cbramod/chan_drop25: 1536/1585 (97 s)
+  cbramod/chan_drop25: 1585/1585 (100 s)
+saved cbramod__chan_drop25.npz  shape=(1585, 1000)  100 s
+  cbramod/chan_drop50: 512/1585 (32 s)
+  cbramod/chan_drop50: 1024/1585 (64 s)
+  cbramod/chan_drop50: 1536/1585 (98 s)
+  cbramod/chan_drop50: 1585/1585 (101 s)
+saved cbramod__chan_drop50.npz  shape=(1585, 1000)  101 s
+  cbramod/muscle_snr0: 512/1585 (36 s)
+  cbramod/muscle_snr0: 1024/1585 (72 s)
+  cbramod/muscle_snr0: 1536/1585 (108 s)
+  cbramod/muscle_snr0: 1585/1585 (111 s)
+saved cbramod__muscle_snr0.npz  shape=(1585, 1000)  111 s
+  cbramod/line_50hz: 512/1585 (34 s)
+  cbramod/line_50hz: 1024/1585 (68 s)
+  cbramod/line_50hz: 1536/1585 (101 s)
+  cbramod/line_50hz: 1585/1585 (104 s)
+saved cbramod__line_50hz.npz  shape=(1585, 1000)  104 s
+  cbramod_ssl/white_snr5: 512/1585 (34 s)
+  cbramod_ssl/white_snr5: 1024/1585 (65 s)
+  cbramod_ssl/white_snr5: 1536/1585 (99 s)
+  cbramod_ssl/white_snr5: 1585/1585 (102 s)
+saved cbramod_ssl__white_snr5.npz  shape=(1585, 1000)  102 s
+  cbramod_ssl/white_snr0: 512/1585 (33 s)
+  cbramod_ssl/white_snr0: 1024/1585 (67 s)
+  cbramod_ssl/white_snr0: 1536/1585 (101 s)
+  cbramod_ssl/white_snr0: 1585/1585 (104 s)
+saved cbramod_ssl__white_snr0.npz  shape=(1585, 1000)  104 s
+  cbramod_ssl/white_snr-5: 512/1585 (32 s)
+  cbramod_ssl/white_snr-5: 1024/1585 (65 s)
+  cbramod_ssl/white_snr-5: 1536/1585 (98 s)
+  cbramod_ssl/white_snr-5: 1585/1585 (102 s)
+saved cbramod_ssl__white_snr-5.npz  shape=(1585, 1000)  102 s
+  cbramod_ssl/chan_drop25: 512/1585 (35 s)
+  cbramod_ssl/chan_drop25: 1024/1585 (70 s)
+  cbramod_ssl/chan_drop25: 1536/1585 (109 s)
+  cbramod_ssl/chan_drop25: 1585/1585 (112 s)
+saved cbramod_ssl__chan_drop25.npz  shape=(1585, 1000)  112 s
+  cbramod_ssl/chan_drop50: 512/1585 (35 s)
+  cbramod_ssl/chan_drop50: 1024/1585 (74 s)
+  cbramod_ssl/chan_drop50: 1536/1585 (106 s)
+  cbramod_ssl/chan_drop50: 1585/1585 (109 s)
+saved cbramod_ssl__chan_drop50.npz  shape=(1585, 1000)  109 s
+  cbramod_ssl/muscle_snr0: 512/1585 (38 s)
+  cbramod_ssl/muscle_snr0: 1024/1585 (74 s)
+  cbramod_ssl/muscle_snr0: 1536/1585 (111 s)
+  cbramod_ssl/muscle_snr0: 1585/1585 (114 s)
+saved cbramod_ssl__muscle_snr0.npz  shape=(1585, 1000)  114 s
+  cbramod_ssl/line_50hz: 512/1585 (34 s)
+  cbramod_ssl/line_50hz: 1024/1585 (70 s)
+  cbramod_ssl/line_50hz: 1536/1585 (104 s)
+  cbramod_ssl/line_50hz: 1585/1585 (107 s)
+saved cbramod_ssl__line_50hz.npz  shape=(1585, 1000)  107 s
+  cbramod_dn/white_snr5: 512/1585 (33 s)
+  cbramod_dn/white_snr5: 1024/1585 (67 s)
+  cbramod_dn/white_snr5: 1536/1585 (102 s)
+  cbramod_dn/white_snr5: 1585/1585 (105 s)
+saved cbramod_dn__white_snr5.npz  shape=(1585, 1000)  105 s
+  cbramod_dn/white_snr0: 512/1585 (34 s)
+  cbramod_dn/white_snr0: 1024/1585 (67 s)
+  cbramod_dn/white_snr0: 1536/1585 (104 s)
+  cbramod_dn/white_snr0: 1585/1585 (107 s)
+saved cbramod_dn__white_snr0.npz  shape=(1585, 1000)  107 s
+  cbramod_dn/white_snr-5: 512/1585 (36 s)
+  cbramod_dn/white_snr-5: 1024/1585 (70 s)
+  cbramod_dn/white_snr-5: 1536/1585 (103 s)
+  cbramod_dn/white_snr-5: 1585/1585 (107 s)
+saved cbramod_dn__white_snr-5.npz  shape=(1585, 1000)  107 s
+  cbramod_dn/chan_drop25: 512/1585 (35 s)
+  cbramod_dn/chan_drop25: 1024/1585 (69 s)
+  cbramod_dn/chan_drop25: 1536/1585 (102 s)
+  cbramod_dn/chan_drop25: 1585/1585 (106 s)
+saved cbramod_dn__chan_drop25.npz  shape=(1585, 1000)  106 s
+  cbramod_dn/chan_drop50: 512/1585 (35 s)
+  cbramod_dn/chan_drop50: 1024/1585 (70 s)
+  cbramod_dn/chan_drop50: 1536/1585 (104 s)
+  cbramod_dn/chan_drop50: 1585/1585 (107 s)
+saved cbramod_dn__chan_drop50.npz  shape=(1585, 1000)  107 s
+  cbramod_dn/muscle_snr0: 512/1585 (36 s)
+  cbramod_dn/muscle_snr0: 1024/1585 (72 s)
+  cbramod_dn/muscle_snr0: 1536/1585 (108 s)
+  cbramod_dn/muscle_snr0: 1585/1585 (111 s)
+saved cbramod_dn__muscle_snr0.npz  shape=(1585, 1000)  111 s
+  cbramod_dn/line_50hz: 512/1585 (31 s)
+  cbramod_dn/line_50hz: 1024/1585 (61 s)
+  cbramod_dn/line_50hz: 1536/1585 (92 s)
+  cbramod_dn/line_50hz: 1585/1585 (95 s)
+saved cbramod_dn__line_50hz.npz  shape=(1585, 1000)  95 s
+  quality/white_snr5: 512/1585 (4 s)
+  quality/white_snr5: 1024/1585 (8 s)
+  quality/white_snr5: 1536/1585 (12 s)
+  quality/white_snr5: 1585/1585 (13 s)
+saved quality__white_snr5.npz  shape=(1585, 5)  13 s
+  quality/white_snr0: 512/1585 (4 s)
+  quality/white_snr0: 1024/1585 (8 s)
+  quality/white_snr0: 1536/1585 (12 s)
+  quality/white_snr0: 1585/1585 (12 s)
+saved quality__white_snr0.npz  shape=(1585, 5)  12 s
+  quality/white_snr-5: 512/1585 (4 s)
+  quality/white_snr-5: 1024/1585 (8 s)
+  quality/white_snr-5: 1536/1585 (13 s)
+  quality/white_snr-5: 1585/1585 (13 s)
+saved quality__white_snr-5.npz  shape=(1585, 5)  13 s
+  quality/chan_drop25: 512/1585 (3 s)
+  quality/chan_drop25: 1024/1585 (6 s)
+  quality/chan_drop25: 1536/1585 (9 s)
+  quality/chan_drop25: 1585/1585 (10 s)
+saved quality__chan_drop25.npz  shape=(1585, 5)  10 s
+  quality/chan_drop50: 512/1585 (2 s)
+  quality/chan_drop50: 1024/1585 (5 s)
+  quality/chan_drop50: 1536/1585 (8 s)
+  quality/chan_drop50: 1585/1585 (8 s)
+saved quality__chan_drop50.npz  shape=(1585, 5)  8 s
+  quality/muscle_snr0: 512/1585 (6 s)
+  quality/muscle_snr0: 1024/1585 (12 s)
+  quality/muscle_snr0: 1536/1585 (17 s)
+  quality/muscle_snr0: 1585/1585 (18 s)
+saved quality__muscle_snr0.npz  shape=(1585, 5)  18 s
+  quality/line_50hz: 512/1585 (4 s)
+  quality/line_50hz: 1024/1585 (7 s)
+  quality/line_50hz: 1536/1585 (10 s)
+  quality/line_50hz: 1585/1585 (11 s)
+saved quality__line_50hz.npz  shape=(1585, 5)  11 s
+=== done in 40.3 min
+
+=== src\features.py --methods bandpower cbramod cbramod_ssl cbramod_dn quality --conditions mix --rows train
+  bandpower/mix: 512/4283 (4 s)
+  bandpower/mix: 1024/4283 (7 s)
+  bandpower/mix: 1536/4283 (10 s)
+  bandpower/mix: 2048/4283 (13 s)
+  bandpower/mix: 2560/4283 (18 s)
+  bandpower/mix: 3072/4283 (22 s)
+  bandpower/mix: 3584/4283 (25 s)
+  bandpower/mix: 4096/4283 (28 s)
+  bandpower/mix: 4283/4283 (29 s)
+saved bandpower__mix.npz  shape=(4283, 525)  29 s
+  cbramod/mix: 512/4283 (29 s)
+  cbramod/mix: 1024/4283 (60 s)
+  cbramod/mix: 1536/4283 (91 s)
+  cbramod/mix: 2048/4283 (121 s)
+  cbramod/mix: 2560/4283 (152 s)
+  cbramod/mix: 3072/4283 (183 s)
+  cbramod/mix: 3584/4283 (214 s)
+  cbramod/mix: 4096/4283 (244 s)
+  cbramod/mix: 4283/4283 (254 s)
+saved cbramod__mix.npz  shape=(4283, 1000)  255 s
+  cbramod_ssl/mix: 512/4283 (28 s)
+  cbramod_ssl/mix: 1024/4283 (60 s)
+  cbramod_ssl/mix: 1536/4283 (91 s)
+  cbramod_ssl/mix: 2048/4283 (121 s)
+  cbramod_ssl/mix: 2560/4283 (151 s)
+  cbramod_ssl/mix: 3072/4283 (179 s)
+  cbramod_ssl/mix: 3584/4283 (208 s)
+  cbramod_ssl/mix: 4096/4283 (237 s)
+  cbramod_ssl/mix: 4283/4283 (248 s)
+saved cbramod_ssl__mix.npz  shape=(4283, 1000)  248 s
+  cbramod_dn/mix: 512/4283 (32 s)
+  cbramod_dn/mix: 1024/4283 (63 s)
+  cbramod_dn/mix: 1536/4283 (92 s)
+  cbramod_dn/mix: 2048/4283 (120 s)
+  cbramod_dn/mix: 2560/4283 (151 s)
+  cbramod_dn/mix: 3072/4283 (181 s)
+  cbramod_dn/mix: 3584/4283 (209 s)
+  cbramod_dn/mix: 4096/4283 (236 s)
+  cbramod_dn/mix: 4283/4283 (245 s)
+saved cbramod_dn__mix.npz  shape=(4283, 1000)  245 s
+  quality/mix: 512/4283 (3 s)
+  quality/mix: 1024/4283 (6 s)
+  quality/mix: 1536/4283 (9 s)
+  quality/mix: 2048/4283 (13 s)
+  quality/mix: 2560/4283 (16 s)
+  quality/mix: 3072/4283 (19 s)
+  quality/mix: 3584/4283 (22 s)
+  quality/mix: 4096/4283 (26 s)
+  quality/mix: 4283/4283 (27 s)
+saved quality__mix.npz  shape=(4283, 5)  27 s
+=== done in 13.5 min
+
+=== src\experiments.py decoding
+[closed] duration     clean ridge ZuCo2: nr=0.394 top1=0.010 | ZuCo1: nr=0.429 top1=0.008  (0s)
+[closed] duration     clean clip  ZuCo2: nr=0.277 top1=0.007 | ZuCo1: nr=0.359 top1=0.003  (14s)
+[closed] bandpower    clean ridge ZuCo2: nr=0.476 top1=0.003 | ZuCo1: nr=0.486 top1=0.006  (1s)
+[closed] bandpower    clean clip  ZuCo2: nr=0.458 top1=0.004 | ZuCo1: nr=0.506 top1=0.003  (6s)
+[closed] bandpower    noise ridge ZuCo2: nr=0.464 top1=0.009 | ZuCo1: nr=0.481 top1=0.003  (1s)
+[closed] bandpower    noise clip  ZuCo2: nr=0.471 top1=0.007 | ZuCo1: nr=0.498 top1=0.003  (7s)
+[closed] cbramod      clean ridge ZuCo2: nr=0.397 top1=0.012 | ZuCo1: nr=0.467 top1=0.004  (2s)
+[closed] cbramod      clean clip  ZuCo2: nr=0.357 top1=0.007 | ZuCo1: nr=0.425 top1=0.009  (8s)
+[closed] cbramod      noise ridge ZuCo2: nr=0.413 top1=0.009 | ZuCo1: nr=0.459 top1=0.007  (2s)
+[closed] cbramod      noise clip  ZuCo2: nr=0.369 top1=0.007 | ZuCo1: nr=0.436 top1=0.009  (8s)
+[closed] cbramod_ssl  clean ridge ZuCo2: nr=0.400 top1=0.007 | ZuCo1: nr=0.467 top1=0.006  (2s)
+[closed] cbramod_ssl  clean clip  ZuCo2: nr=0.367 top1=0.007 | ZuCo1: nr=0.448 top1=0.006  (8s)
+[closed] cbramod_ssl  noise ridge ZuCo2: nr=0.412 top1=0.007 | ZuCo1: nr=0.456 top1=0.008  (2s)
+[closed] cbramod_ssl  noise clip  ZuCo2: nr=0.372 top1=0.004 | ZuCo1: nr=0.434 top1=0.011  (8s)
+[open] duration     clean ridge ZuCo2: nr=0.459 top1=0.018 | ZuCo1: nr=0.420 top1=0.025  (0s)
+[open] duration     clean clip  ZuCo2: nr=0.429 top1=0.018 | ZuCo1: nr=0.419 top1=0.025  (4s)
+[open] bandpower    clean ridge ZuCo2: nr=0.473 top1=0.027 | ZuCo1: nr=0.524 top1=0.049  (1s)
+[open] bandpower    clean clip  ZuCo2: nr=0.464 top1=0.009 | ZuCo1: nr=0.504 top1=0.025  (4s)
+[open] bandpower    noise ridge ZuCo2: nr=0.451 top1=0.018 | ZuCo1: nr=0.484 top1=0.033  (1s)
+[open] bandpower    noise clip  ZuCo2: nr=0.419 top1=0.009 | ZuCo1: nr=0.463 top1=0.025  (4s)
+[open] cbramod      clean ridge ZuCo2: nr=0.511 top1=0.009 | ZuCo1: nr=0.521 top1=0.016  (1s)
+[open] cbramod      clean clip  ZuCo2: nr=0.443 top1=0.027 | ZuCo1: nr=0.455 top1=0.025  (5s)
+[open] cbramod      noise ridge ZuCo2: nr=0.449 top1=0.027 | ZuCo1: nr=0.472 top1=0.033  (1s)
+[open] cbramod      noise clip  ZuCo2: nr=0.408 top1=0.045 | ZuCo1: nr=0.457 top1=0.008  (5s)
+[open] cbramod_ssl  clean ridge ZuCo2: nr=0.451 top1=0.036 | ZuCo1: nr=0.475 top1=0.000  (1s)
+[open] cbramod_ssl  clean clip  ZuCo2: nr=0.438 top1=0.027 | ZuCo1: nr=0.493 top1=0.041  (5s)
+[open] cbramod_ssl  noise ridge ZuCo2: nr=0.443 top1=0.036 | ZuCo1: nr=0.467 top1=0.041  (1s)
+[open] cbramod_ssl  noise clip  ZuCo2: nr=0.440 top1=0.045 | ZuCo1: nr=0.454 top1=0.041  (5s)
+   setting representation  input decoder dataset  n_test  n_cand  norm_rank  norm_rank_lo  norm_rank_hi  p_value   top1  chance_top1   top5  chance_top5    mrr  sem_sim_top1  sem_sim_chance    rsa  val_norm_rank
+0   closed       duration    EEG   ridge   ZuCo2     695     344      0.394         0.368         0.418    0.000  0.010        0.003  0.037        0.015  0.035         0.016           0.004  0.012          0.385
+1   closed       duration    EEG   ridge   ZuCo1     890     300      0.429         0.406         0.453    0.000  0.008        0.003  0.030        0.017  0.032         0.022           0.005  0.008          0.385
+2   closed       duration    EEG    clip   ZuCo2     695     344      0.277         0.258         0.294    0.000  0.007        0.003  0.049        0.015  0.043         0.020           0.004  0.013          0.255
+3   closed       duration    EEG    clip   ZuCo1     890     300      0.359         0.344         0.374    0.000  0.003        0.003  0.039        0.017  0.035         0.003           0.005  0.008          0.255
+4   closed      bandpower    EEG   ridge   ZuCo2     695     344      0.476         0.456         0.498    0.016  0.003        0.003  0.012        0.015  0.019         0.010           0.004  0.015          0.485
+5   closed      bandpower    EEG   ridge   ZuCo1     890     300      0.486         0.465         0.505    0.068  0.006        0.003  0.018        0.017  0.023         0.014           0.005  0.011          0.485
+6   closed      bandpower    EEG    clip   ZuCo2     695     344      0.458         0.435         0.482    0.000  0.004        0.003  0.023        0.015  0.024         0.010           0.004  0.008          0.455
+7   closed      bandpower    EEG    clip   ZuCo1     890     300      0.506         0.482         0.529    0.728  0.003        0.003  0.019        0.017  0.023         0.001           0.005  0.005          0.455
+8   closed      bandpower  noise   ridge   ZuCo2     695     344      0.464         0.441         0.488    0.001  0.009        0.003  0.020        0.015  0.027         0.003           0.004 -0.003          0.490
+9   closed      bandpower  noise   ridge   ZuCo1     890     300      0.481         0.456         0.506    0.020  0.003        0.003  0.011        0.017  0.021         0.024           0.005  0.004          0.490
+10  closed      bandpower  noise    clip   ZuCo2     695     344      0.471         0.448         0.494    0.005  0.007        0.003  0.023        0.015  0.026         0.007           0.004  0.003          0.456
+11  closed      bandpower  noise    clip   ZuCo1     890     300      0.498         0.478         0.516    0.422  0.003        0.003  0.019        0.017  0.021         0.005           0.005  0.000          0.456
+12  closed        cbramod    EEG   ridge   ZuCo2     695     344      0.397         0.371         0.421    0.000  0.012        0.003  0.032        0.015  0.036         0.024           0.004  0.012          0.404
+13  closed        cbramod    EEG   ridge   ZuCo1     890     300      0.467         0.444         0.490    0.000  0.004        0.003  0.021        0.017  0.026         0.025           0.005  0.006          0.404
+14  closed        cbramod    EEG    clip   ZuCo2     695     344      0.357         0.334         0.379    0.000  0.007        0.003  0.039        0.015  0.033         0.031           0.004  0.012          0.355
+15  closed        cbramod    EEG    clip   ZuCo1     890     300      0.425         0.404         0.447    0.000  0.009        0.003  0.033        0.017  0.034         0.023           0.005  0.007          0.355
+16  closed        cbramod  noise   ridge   ZuCo2     695     344      0.413         0.389         0.439    0.000  0.009        0.003  0.030        0.015  0.032         0.016           0.004  0.009          0.421
+17  closed        cbramod  noise   ridge   ZuCo1     890     300      0.459         0.431         0.486    0.000  0.007        0.003  0.029        0.017  0.029         0.024           0.005  0.009          0.421
+18  closed        cbramod  noise    clip   ZuCo2     695     344      0.369         0.346         0.390    0.000  0.007        0.003  0.027        0.015  0.031         0.023           0.004  0.009          0.389
+19  closed        cbramod  noise    clip   ZuCo1     890     300      0.436         0.411         0.460    0.000  0.009        0.003  0.033        0.017  0.032         0.015           0.005  0.010          0.389
+20  closed    cbramod_ssl    EEG   ridge   ZuCo2     695     344      0.400         0.375         0.425    0.000  0.007        0.003  0.035        0.015  0.034         0.022           0.004  0.011          0.398
+21  closed    cbramod_ssl    EEG   ridge   ZuCo1     890     300      0.467         0.445         0.490    0.000  0.006        0.003  0.029        0.017  0.028         0.022           0.005  0.007          0.398
+22  closed    cbramod_ssl    EEG    clip   ZuCo2     695     344      0.367         0.345         0.391    0.000  0.007        0.003  0.033        0.015  0.034         0.028           0.004  0.010          0.357
+23  closed    cbramod_ssl    EEG    clip   ZuCo1     890     300      0.448         0.427         0.469    0.000  0.006        0.003  0.035        0.017  0.031         0.016           0.005  0.007          0.357
+24  closed    cbramod_ssl  noise   ridge   ZuCo2     695     344      0.412         0.387         0.438    0.000  0.007        0.003  0.036        0.015  0.032         0.012           0.004  0.008          0.416
+25  closed    cbramod_ssl  noise   ridge   ZuCo1     890     300      0.456         0.429         0.484    0.000  0.008        0.003  0.037        0.017  0.032         0.029           0.005  0.007          0.416
+26  closed    cbramod_ssl  noise    clip   ZuCo2     695     344      0.372         0.349         0.394    0.000  0.004        0.003  0.022        0.015  0.028         0.023           0.004  0.010          0.386
+27  closed    cbramod_ssl  noise    clip   ZuCo1     890     300      0.434         0.412         0.457    0.000  0.011        0.003  0.030        0.017  0.033         0.008           0.005  0.007          0.386
+28    open       duration    EEG   ridge   ZuCo2     110      55      0.459         0.390         0.535    0.068  0.018        0.018  0.100        0.091  0.096         0.015           0.018    NaN          0.445
+29    open       duration    EEG   ridge   ZuCo1     122      41      0.420         0.363         0.475    0.002  0.025        0.024  0.139        0.122  0.116         0.023           0.022    NaN          0.445
+30    open       duration    EEG    clip   ZuCo2     110      55      0.429         0.360         0.502    0.005  0.018        0.018  0.155        0.091  0.109         0.033           0.018    NaN          0.383
+31    open       duration    EEG    clip   ZuCo1     122      41      0.419         0.362         0.476    0.002  0.025        0.024  0.180        0.122  0.128         0.023           0.022    NaN          0.383
+32    open      bandpower    EEG   ridge   ZuCo2     110      55      0.473         0.412         0.536    0.165  0.027        0.018  0.109        0.091  0.093         0.028           0.018    NaN          0.477
+33    open      bandpower    EEG   ridge   ZuCo1     122      41      0.524         0.475         0.573    0.813  0.049        0.024  0.115        0.122  0.113         0.051           0.022    NaN          0.477
+34    open      bandpower    EEG    clip   ZuCo2     110      55      0.464         0.400         0.526    0.095  0.009        0.018  0.091        0.091  0.083         0.007           0.018    NaN          0.470
+35    open      bandpower    EEG    clip   ZuCo1     122      41      0.504         0.446         0.557    0.555  0.025        0.024  0.107        0.122  0.103         0.013           0.022    NaN          0.470
+36    open      bandpower  noise   ridge   ZuCo2     110      55      0.451         0.398         0.505    0.040  0.018        0.018  0.136        0.091  0.094         0.032           0.018    NaN          0.463
+37    open      bandpower  noise   ridge   ZuCo1     122      41      0.484         0.429         0.541    0.275  0.033        0.024  0.090        0.122  0.107         0.027           0.022    NaN          0.463
+38    open      bandpower  noise    clip   ZuCo2     110      55      0.419         0.367         0.467    0.001  0.009        0.018  0.136        0.091  0.098        -0.002           0.018    NaN          0.440
+39    open      bandpower  noise    clip   ZuCo1     122      41      0.463         0.418         0.508    0.082  0.025        0.024  0.148        0.122  0.108         0.010           0.022    NaN          0.440
+40    open        cbramod    EEG   ridge   ZuCo2     110      55      0.511         0.453         0.570    0.658  0.009        0.018  0.082        0.091  0.075         0.004           0.018    NaN          0.418
+41    open        cbramod    EEG   ridge   ZuCo1     122      41      0.521         0.470         0.572    0.778  0.016        0.024  0.115        0.122  0.096         0.021           0.022    NaN          0.418
+42    open        cbramod    EEG    clip   ZuCo2     110      55      0.443         0.384         0.506    0.024  0.027        0.018  0.127        0.091  0.108         0.022           0.018    NaN          0.392
+43    open        cbramod    EEG    clip   ZuCo1     122      41      0.455         0.406         0.505    0.042  0.025        0.024  0.172        0.122  0.119         0.016           0.022    NaN          0.392
+44    open        cbramod  noise   ridge   ZuCo2     110      55      0.449         0.374         0.526    0.032  0.027        0.018  0.145        0.091  0.108         0.024           0.018    NaN          0.461
+45    open        cbramod  noise   ridge   ZuCo1     122      41      0.472         0.392         0.551    0.150  0.033        0.024  0.131        0.122  0.118         0.041           0.022    NaN          0.461
+46    open        cbramod  noise    clip   ZuCo2     110      55      0.408         0.340         0.479    0.001  0.045        0.018  0.145        0.091  0.122         0.060           0.018    NaN          0.400
+47    open        cbramod  noise    clip   ZuCo1     122      41      0.457         0.385         0.530    0.056  0.008        0.024  0.131        0.122  0.108         0.006           0.022    NaN          0.400
+48    open    cbramod_ssl    EEG   ridge   ZuCo2     110      55      0.451         0.397         0.505    0.039  0.036        0.018  0.082        0.091  0.103         0.038           0.018    NaN          0.443
+49    open    cbramod_ssl    EEG   ridge   ZuCo1     122      41      0.475         0.427         0.524    0.182  0.000        0.024  0.098        0.122  0.087         0.003           0.022    NaN          0.443
+50    open    cbramod_ssl    EEG    clip   ZuCo2     110      55      0.438         0.372         0.503    0.012  0.027        0.018  0.127        0.091  0.103         0.037           0.018    NaN          0.406
+51    open    cbramod_ssl    EEG    clip   ZuCo1     122      41      0.493         0.429         0.556    0.400  0.041        0.024  0.148        0.122  0.123         0.051           0.022    NaN          0.406
+52    open    cbramod_ssl  noise   ridge   ZuCo2     110      55      0.443         0.370         0.521    0.024  0.036        0.018  0.173        0.091  0.118         0.039           0.018    NaN          0.450
+53    open    cbramod_ssl  noise   ridge   ZuCo1     122      41      0.467         0.388         0.542    0.112  0.041        0.024  0.139        0.122  0.126         0.048           0.022    NaN          0.450
+54    open    cbramod_ssl  noise    clip   ZuCo2     110      55      0.440         0.374         0.506    0.014  0.045        0.018  0.136        0.091  0.127         0.044           0.018    NaN          0.416
+55    open    cbramod_ssl  noise    clip   ZuCo1     122      41      0.454         0.377         0.527    0.040  0.041        0.024  0.164        0.122  0.131         0.044           0.022    NaN          0.416
+=== done in 1.9 min
+
+=== src\experiments.py generalization
+generalization done: duration
+generalization done: bandpower
+generalization done: cbramod
+generalization done: cbramod_ssl
+                               norm_rank    top1
+representation train_subjects                   
+bandpower      seen               0.4417  0.0013
+               unseen             0.4819  0.0045
+cbramod        seen               0.4528  0.0049
+               unseen             0.4386  0.0073
+cbramod_ssl    seen               0.4520  0.0051
+               unseen             0.4404  0.0062
+duration       seen               0.4345  0.0087
+               unseen             0.4151  0.0087
+   experiment representation train_subjects dataset subject  norm_rank   top1  n_test source target      train_data  norm_rank_lo  norm_rank_hi   top5  n_cand  p_value  accuracy  chance  n_classes
+10    dataset       duration            NaN     NaN     NaN      0.457  0.020    98.0  ZuCo1  ZuCo2   cross-dataset         0.375         0.536  0.163    49.0    0.072       NaN     NaN        NaN
+11    dataset       duration            NaN     NaN     NaN      0.474  0.010    98.0  ZuCo2  ZuCo2  within-dataset         0.399         0.552  0.133    49.0    0.191       NaN     NaN        NaN
+12    dataset       duration            NaN     NaN     NaN      0.447  0.031    98.0  ZuCo1  ZuCo2            both         0.369         0.523  0.163    49.0    0.032       NaN     NaN        NaN
+13    dataset       duration            NaN     NaN     NaN      0.436  0.029   104.0  ZuCo2  ZuCo1   cross-dataset         0.357         0.515  0.212    35.0    0.014       NaN     NaN        NaN
+14    dataset       duration            NaN     NaN     NaN      0.434  0.029   104.0  ZuCo1  ZuCo1  within-dataset         0.356         0.511  0.192    35.0    0.010       NaN     NaN        NaN
+15    dataset       duration            NaN     NaN     NaN      0.403  0.048   104.0  ZuCo2  ZuCo1            both         0.332         0.467  0.192    35.0    0.002       NaN     NaN        NaN
+28    dataset      bandpower            NaN     NaN     NaN      0.535  0.010    98.0  ZuCo1  ZuCo2   cross-dataset         0.483         0.584  0.082    49.0    0.876       NaN     NaN        NaN
+29    dataset      bandpower            NaN     NaN     NaN      0.515  0.031    98.0  ZuCo2  ZuCo2  within-dataset         0.465         0.567  0.082    49.0    0.688       NaN     NaN        NaN
+30    dataset      bandpower            NaN     NaN     NaN      0.542  0.031    98.0  ZuCo1  ZuCo2            both         0.492         0.593  0.092    49.0    0.928       NaN     NaN        NaN
+31    dataset      bandpower            NaN     NaN     NaN      0.490  0.029   104.0  ZuCo2  ZuCo1   cross-dataset         0.427         0.553  0.163    35.0    0.381       NaN     NaN        NaN
+32    dataset      bandpower            NaN     NaN     NaN      0.503  0.019   104.0  ZuCo1  ZuCo1  within-dataset         0.422         0.586  0.154    35.0    0.533       NaN     NaN        NaN
+33    dataset      bandpower            NaN     NaN     NaN      0.520  0.048   104.0  ZuCo2  ZuCo1            both         0.479         0.559  0.115    35.0    0.751       NaN     NaN        NaN
+46    dataset        cbramod            NaN     NaN     NaN      0.499  0.020    98.0  ZuCo1  ZuCo2   cross-dataset         0.429         0.567  0.102    49.0    0.474       NaN     NaN        NaN
+47    dataset        cbramod            NaN     NaN     NaN      0.457  0.031    98.0  ZuCo2  ZuCo2  within-dataset         0.392         0.528  0.112    49.0    0.072       NaN     NaN        NaN
+48    dataset        cbramod            NaN     NaN     NaN      0.460  0.020    98.0  ZuCo1  ZuCo2            both         0.383         0.537  0.173    49.0    0.092       NaN     NaN        NaN
+49    dataset        cbramod            NaN     NaN     NaN      0.484  0.019   104.0  ZuCo2  ZuCo1   cross-dataset         0.413         0.558  0.154    35.0    0.310       NaN     NaN        NaN
+50    dataset        cbramod            NaN     NaN     NaN      0.477  0.019   104.0  ZuCo1  ZuCo1  within-dataset         0.421         0.531  0.135    35.0    0.220       NaN     NaN        NaN
+51    dataset        cbramod            NaN     NaN     NaN      0.527  0.010   104.0  ZuCo2  ZuCo1            both         0.465         0.585  0.077    35.0    0.822       NaN     NaN        NaN
+64    dataset    cbramod_ssl            NaN     NaN     NaN      0.455  0.031    98.0  ZuCo1  ZuCo2   cross-dataset         0.378         0.535  0.133    49.0    0.060       NaN     NaN        NaN
+65    dataset    cbramod_ssl            NaN     NaN     NaN      0.462  0.041    98.0  ZuCo2  ZuCo2  within-dataset         0.398         0.525  0.133    49.0    0.102       NaN     NaN        NaN
+66    dataset    cbramod_ssl            NaN     NaN     NaN      0.476  0.051    98.0  ZuCo1  ZuCo2            both         0.416         0.536  0.194    49.0    0.214       NaN     NaN        NaN
+67    dataset    cbramod_ssl            NaN     NaN     NaN      0.460  0.038   104.0  ZuCo2  ZuCo1   cross-dataset         0.393         0.531  0.192    35.0    0.084       NaN     NaN        NaN
+68    dataset    cbramod_ssl            NaN     NaN     NaN      0.501  0.029   104.0  ZuCo1  ZuCo1  within-dataset         0.414         0.587  0.144    35.0    0.510       NaN     NaN        NaN
+69    dataset    cbramod_ssl            NaN     NaN     NaN      0.450  0.038   104.0  ZuCo2  ZuCo1            both         0.395         0.508  0.154    35.0    0.045       NaN     NaN        NaN
+   experiment representation train_subjects dataset subject  norm_rank  top1  n_test source   target train_data  norm_rank_lo  norm_rank_hi  top5  n_cand  p_value  accuracy  chance  n_classes
+16   identity       duration            NaN     NaN     NaN        NaN   NaN     NaN    NaN  subject        NaN           NaN           NaN   NaN     NaN      NaN     0.126   0.064       20.0
+17   identity       duration            NaN     NaN     NaN        NaN   NaN     NaN    NaN  dataset        NaN           NaN           NaN   NaN     NaN      NaN     0.638   0.577        2.0
+34   identity      bandpower            NaN     NaN     NaN        NaN   NaN     NaN    NaN  subject        NaN           NaN           NaN   NaN     NaN      NaN     0.917   0.064       20.0
+35   identity      bandpower            NaN     NaN     NaN        NaN   NaN     NaN    NaN  dataset        NaN           NaN           NaN   NaN     NaN      NaN     0.824   0.577        2.0
+52   identity        cbramod            NaN     NaN     NaN        NaN   NaN     NaN    NaN  subject        NaN           NaN           NaN   NaN     NaN      NaN     0.705   0.064       20.0
+53   identity        cbramod            NaN     NaN     NaN        NaN   NaN     NaN    NaN  dataset        NaN           NaN           NaN   NaN     NaN      NaN     0.818   0.577        2.0
+70   identity    cbramod_ssl            NaN     NaN     NaN        NaN   NaN     NaN    NaN  subject        NaN           NaN           NaN   NaN     NaN      NaN     0.604   0.064       20.0
+71   identity    cbramod_ssl            NaN     NaN     NaN        NaN   NaN     NaN    NaN  dataset        NaN           NaN           NaN   NaN     NaN      NaN     0.808   0.577        2.0
+=== done in 6.7 min
+
+=== src\experiments.py robustness
+robustness: bandpower / standard done
+robustness: bandpower / quality-weighted done
+robustness: bandpower / quality-input done
+robustness: bandpower / degradation-augmented done
+robustness: cbramod / standard done
+robustness: cbramod / quality-weighted done
+robustness: cbramod / quality-input done
+robustness: cbramod / degradation-augmented done
+robustness: cbramod_ssl / standard done
+robustness: cbramod_ssl / quality-weighted done
+robustness: cbramod_ssl / quality-input done
+robustness: cbramod_ssl / degradation-augmented done
+robustness: cbramod_dn / standard done
+robustness: cbramod_dn / quality-weighted done
+robustness: cbramod_dn / quality-input done
+robustness: cbramod_dn / degradation-augmented done
+condition                             clean  white_snr5  white_snr0  white_snr-5  chan_drop25  chan_drop50  muscle_snr0  line_50hz
+representation strategy                                                                                                           
+bandpower      degradation-augmented  0.498       0.493       0.489        0.498        0.497        0.493        0.494      0.498
+               quality-input          0.490       0.485       0.483        0.485        0.503        0.502        0.493      0.498
+               quality-weighted       0.479       0.482       0.488        0.484        0.502        0.503        0.486      0.479
+               standard               0.481       0.482       0.487        0.484        0.502        0.505        0.487      0.481
+cbramod        degradation-augmented  0.435       0.441       0.437        0.445        0.438        0.451        0.440      0.437
+               quality-input          0.432       0.447       0.453        0.472        0.492        0.497        0.441      0.448
+               quality-weighted       0.433       0.449       0.459        0.472        0.475        0.493        0.441      0.436
+               standard               0.432       0.448       0.455        0.471        0.475        0.493        0.441      0.436
+cbramod_dn     degradation-augmented  0.433       0.435       0.434        0.440        0.437        0.442        0.438      0.435
+               quality-input          0.427       0.452       0.464        0.474        0.487        0.494        0.438      0.442
+               quality-weighted       0.428       0.450       0.464        0.474        0.444        0.466        0.437      0.430
+               standard               0.428       0.452       0.465        0.473        0.444        0.464        0.438      0.430
+cbramod_ssl    degradation-augmented  0.436       0.437       0.435        0.440        0.434        0.442        0.438      0.440
+               quality-input          0.434       0.444       0.453        0.469        0.490        0.495        0.438      0.449
+               quality-weighted       0.433       0.443       0.453        0.470        0.452        0.468        0.437      0.436
+               standard               0.434       0.445       0.454        0.470        0.454        0.471        0.437      0.438
+quality_tertile           low    mid   high  spearman_quality_vs_rank
+representation decoder                                               
+bandpower      clip     0.491  0.516  0.447                    -0.075
+               ridge    0.480  0.486  0.478                    -0.009
+cbramod        clip     0.388  0.390  0.408                     0.018
+               ridge    0.441  0.439  0.428                    -0.033
+cbramod_ssl    clip     0.409  0.412  0.417                     0.003
+               ridge    0.443  0.442  0.428                    -0.031
+duration       clip     0.368  0.302  0.299                    -0.124
+               ridge    0.424  0.423  0.395                    -0.046
+=== done in 1.2 min
+
+=== src\plots.py
+saved data_quality.png
+saved natural_quality.png
+saved ssl_training.png
+saved decoding_norm_rank.png
+saved decoding_top1.png
+saved robustness_conditions.png
+saved robustness_strategies.png
+saved generalization.png
+=== done in 0.1 min
