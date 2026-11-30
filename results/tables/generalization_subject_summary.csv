@@ -1,0 +1,9 @@
+representation,train_subjects,norm_rank,top1
+bandpower,seen,0.4417,0.0013
+bandpower,unseen,0.4819,0.0045
+cbramod,seen,0.4528,0.0049
+cbramod,unseen,0.4386,0.0073
+cbramod_ssl,seen,0.452,0.0051
+cbramod_ssl,unseen,0.4404,0.0062
+duration,seen,0.4345,0.0087
+duration,unseen,0.4151,0.0087
