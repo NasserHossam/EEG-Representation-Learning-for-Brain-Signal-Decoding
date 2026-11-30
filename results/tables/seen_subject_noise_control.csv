@@ -1,0 +1,7 @@
+representation,input,seen,unseen,gain_from_seeing_subject
+bandpower,EEG,0.4423,0.4816,0.0393
+bandpower,noise,0.4898,0.4736,-0.0162
+cbramod,EEG,0.4501,0.4359,-0.0142
+cbramod,noise,0.4549,0.4392,-0.0157
+cbramod_ssl,EEG,0.4494,0.4378,-0.0116
+cbramod_ssl,noise,0.4531,0.437,-0.016
