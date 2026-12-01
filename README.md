@@ -23,6 +23,13 @@ The brief is in `docs/EEG project description.pdf`. Results and discussion are i
 - Robustness: CBraMod representations survive channel loss and muscle artefacts better than band power. Denoising SSL
   and degradation-augmented training help; quality weighting does not.
 
+![EEG-to-sentence retrieval on unseen subjects](results/figures/decoding_norm_rank.png)
+
+*Sentence retrieval on unseen test subjects (lower = better, dashed line = chance). Solid bars use the real EEG,
+hatched bars use the noise-input control with the same sentence length. Real EEG and noise score the same for every
+representation, and reading time alone (grey) does best, so the above-chance scores come from sentence length, not
+from language content in the EEG.*
+
 ## Setup (Windows)
 
 ```
