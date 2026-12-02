@@ -81,7 +81,7 @@ Traceback (most recent call last):
     subprocess.run([PY, *map(str, args)], check=True, cwd=ROOT)
   File "<local-path>", line 571, in run
     raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'C:\\Users\\HP\\Desktop\\Ejust\\Projects\\EEG Representation Learning for Brain Signal Decoding\\src\\features.py', '--methods', 'bandpower', 'cbramod', 'cbramod_ssl', '--conditions', 'clean', 'noise']' returned non-zero exit status 1.
+subprocess.CalledProcessError: Command '['~\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'src\\features.py', '--methods', 'bandpower', 'cbramod', 'cbramod_ssl', '--conditions', 'clean', 'noise']' returned non-zero exit status 1.
 
 === src\features.py --methods duration --conditions clean
 [skip] duration__clean.npz
